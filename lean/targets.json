@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123547-2912-MunozNunoP1Recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the synchronous binary probabilistic cellular automaton on a ring of any integer length $L\\ge 3$, fix $p=1$ and $0<r<1$. Prove the following classification. If $4\\mid L$, the four rotations of the repeated word $0011$ are absorbing, each forms a singleton recurrent class, and every other configuration is transient. If $4\\nmid L$, the chain is irreducible and the entire configuration space is its only recurrent communicating class.",
+          "title": "Muñoz–Nuño §9(ii) on recurrence of the probabilistic cellular automaton at p = 1",
+          "value": "The classification determines whether this finite chain is irreducible or eventually enters one of four absorbing classes. It gives an exact distinction in terms of the divisibility of the ring length by four."
+        },
+        "zh": {
+          "statement": "考虑整数环长 $L\\ge 3$ 的同步二元概率元胞自动机，固定 $p=1$ 且 $0<r<1$。证明如下分类。若 $4\\mid L$，重复字 $0011$ 的四种循环移位都是吸收态，各自构成一个单点回归类，其余构型均为暂态。若 $4\\nmid L$，则该链不可约，整个构型空间是唯一的回归通信类。",
+          "title": "Muñoz–Nuño 第 9 节第 (ii) 项的 p = 1 边回归类问题",
+          "value": "该分类确定有限链何时不可约，何时最终进入四个吸收类之一，并给出以环长能否被四整除为条件的精确判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francisco J. Muñoz",
+          "Juan Carlos Nuño"
+        ],
+        "locator": "§9(ii), p. 12, “a proof of the recurrence structure on the edge p = 1 for every L”. The proposed classification is in §6 after Proposition 9, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Muñoz and Nuño identify the absorbing configurations and prove one-step reachability from either consensus state in Proposition 9. Appendix A.2 verifies the recurrence classification for 3 ≤ L ≤ 22. TrureTuring’s MunozNuno.all_ring_classification supplies the classification for arbitrary L ≥ 3 and all 0 < r < 1.",
+        "revision": "f87082c56eb6b566db9acaed2997130a9fa330d3",
+        "sha256": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320"
+      },
+      "state": "preparing",
+      "target_digest": "3bbf2491a41da1563098ed02f6cda6d8b6657bf933351f664c4097be07f6e923"
+    }
+  }
 }
