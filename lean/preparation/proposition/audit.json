@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length three is included and length four is the first divisible length. Both parameter endpoints r = 0 and r = 1 are excluded.",
+      "clause": "ring-domain",
+      "conclusion": "The same size and parameter hypotheses govern all three conclusions in the conjunction.",
+      "definitions": "The finite ring has sites Fin (n + 1), and a configuration is a Boolean-valued function on all of these sites.",
+      "dependencies": "The configuration space uses Mathlib Fin and Bool, with the two adjacent sites given by cyclic subtraction and addition of one.",
+      "hypotheses": "The three implications impose L at least three and the two strict inequalities on r. The local update definition specializes p to one.",
+      "nonvacuity": "The parameter choice r = 1/2 is admitted for every allowed length, and the two constant Boolean configurations are always present.",
+      "quantifiers": "The outer quantifiers range over every natural n and real r, so each integer L at least three is represented by n = L minus one.",
+      "scope_and_credit": "The ring and parameter domain come from Muñoz and Nuño §2, equation (1), and the p = 1 specialization in Proposition 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor of the zero site is the last site, and the successor of the last site is zero. Both neighbors are distinct at length three.",
+      "clause": "cyclic-binary-sites",
+      "conclusion": "The two values false and true encode the source states zero and one without imposing a symmetry restriction on configurations.",
+      "definitions": "Fin (n + 1) represents residues modulo the length. The left and right neighbors are computed by cyclic subtraction and addition.",
+      "dependencies": "The cyclic neighbor operations use the Add and Sub instances on Fin (n + 1). No quotient by configuration symmetries is applied.",
+      "hypotheses": "The ambient lower bound L at least three applies to the ring, and the local model uses the same cyclic neighbors at each site.",
+      "nonvacuity": "The model contains every one of the 2 to the power L Boolean configurations, including both constant configurations.",
+      "quantifiers": "Each coordinate ranges over every site of the ring, and every Boolean assignment to these coordinates is allowed.",
+      "scope_and_credit": "Muñoz and Nuño use Z_L and binary cells in §2. The recurrence question concerns the full configuration space in §6 and §9(ii).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two kernel branches each sum to one. At an r endpoint the support of the agreeing-neighbor case would change, and these endpoints are outside the hypothesis.",
+      "clause": "local-kernel",
+      "conclusion": "For a tie, the old bit has probability one and its complement has probability zero. The other branch reproduces both agreeing-neighbor cases of equation (1).",
+      "definitions": "Equal neighbors select their common bit with probability r and its complement with probability 1 minus r. Unequal neighbors preserve the old bit.",
+      "dependencies": "The definition uses Boolean equality and real arithmetic. When the input neighborhood is fixed, its two output probabilities are nonnegative complements.",
+      "hypotheses": "The strict interior range for r makes both outputs possible when the neighbors agree. The unequal-neighbor rule is the specialization p = 1.",
+      "nonvacuity": "An all-zero old configuration permits either output at every site, while a tie permits its old value with probability one.",
+      "quantifiers": "The kernel takes each combination of left, central and right old bits, and evaluates the probability for either proposed output.",
+      "scope_and_credit": "The local probabilities come from Muñoz and Nuño §2, equation (1), and the keep-on-ties description in Proposition 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The wraparound sites contribute factors from the same old configuration. A single forbidden tie-site change makes the whole product zero.",
+      "clause": "synchronous-product",
+      "conclusion": "The product is the one-step probability from x to y with all sites updated simultaneously as in equation (2).",
+      "definitions": "Every kernel argument for an old bit comes from x, and the output argument is the corresponding site of y.",
+      "dependencies": "The finite product is over all sites. The kernel normalization in each coordinate yields a normalized transition row.",
+      "hypotheses": "Conditional independence given x justifies multiplying local probabilities, and the kernel in the product has p fixed at one.",
+      "nonvacuity": "Either constant input has agreeing neighbors everywhere, so every output has a product of strictly positive factors when 0 < r < 1.",
+      "quantifiers": "For every old configuration x and new configuration y the transition multiplies one factor for each site of the finite ring.",
+      "scope_and_credit": "The synchronous condition and product are Muñoz and Nuño §2, equations (1)–(2). Proposition 9 already gives one-step reachability from consensus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reflexive path allows a state to communicate with itself. Transitions of probability zero impose no closure obligation.",
+      "clause": "closed-communicating-class",
+      "conclusion": "The representative requirement gives a whole communicating class, and closure under positive exits expresses recurrence for this finite chain.",
+      "definitions": "ReflTransGen gives finite reachability and the class through x consists of all y with a positive path in each direction.",
+      "dependencies": "The equivalence between recurrent classes and closed communicating classes uses finiteness and a normalized stochastic transition kernel.",
+      "hypotheses": "The relation uses strict positivity of the synchronous transition probability on the finite state space of a fixed length and parameter.",
+      "nonvacuity": "Every configuration lies in its own communicating class, so the empty set cannot satisfy the witness clause.",
+      "quantifiers": "Each communicating class is the class of some configuration x. Closure checks every outgoing positive one-step transition from each member.",
+      "scope_and_credit": "The README spells out the finite-chain interpretation used in Muñoz and Nuño §6 after Proposition 9 and in Appendix A.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L = 4 the phase word goes around the ring once. For lengths outside the divisible case the same biconditional gives absence of absorbing states.",
+      "clause": "absorbing-phases",
+      "conclusion": "When four divides the length, the absorbing configurations are exactly the four phases of the periodic word 0011.",
+      "definitions": "Absorbing means every positive transition from x ends at x. The phase predicate returns true exactly for remainders two and three after the shift.",
+      "dependencies": "The transition row is normalized, so support confined to x is equivalent to x being absorbing with probability one.",
+      "hypotheses": "The phase equivalence requires divisibility by four on its right side and uses the same p = 1 kernel and strict r bounds.",
+      "nonvacuity": "A divisible allowed length has at least four sites, and the phase values give the four distinct words on the first four sites.",
+      "quantifiers": "For each permitted ring and parameter, the absorbing equivalence quantifies over every configuration and uses a unique phase in Fin 4.",
+      "scope_and_credit": "This absorbing-state subclaim was already proved by Muñoz and Nuño in Proposition 9, which also excludes absorbing states when four does not divide L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length four is covered, as are all higher multiples of four. The four phases are distinct at each of these lengths.",
+      "clause": "divisible-recurrent-classes",
+      "conclusion": "The biconditional gives recurrence of each absorbing singleton and exhausts all recurrent classes. Every configuration outside these classes is transient in a finite chain.",
+      "definitions": "ClosedClass requires a full communicating class with no positive exits. Each indicated set is a singleton determined by one phase.",
+      "dependencies": "The conclusion uses the positive-path definition of communication and the finite-state criterion that every state outside a recurrent class is transient.",
+      "hypotheses": "The divisibility implication is under the common lower size bound and open r interval, with p fixed by the transition kernel.",
+      "nonvacuity": "The four distinct phase configurations provide four actual singleton classes, and the constant zero configuration lies outside them.",
+      "quantifiers": "For every allowed length divisible by four and every admissible r, every subset C of the configuration space is tested.",
+      "scope_and_credit": "Muñoz and Nuño give the absorbing classification in Proposition 9 and finite recurrence checks in Appendix A.2. The arbitrary-length clause is the open part of §9(ii).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This case includes odd lengths starting at three and lengths congruent to two modulo four starting at six.",
+      "clause": "irreducible-recurrent-space",
+      "conclusion": "All ordered configurations are connected by directed positive paths, and the closed-class biconditional asserts that exactly the whole space is recurrent.",
+      "definitions": "PositiveReach is reachability by finite positive-probability steps, and Set.univ is the entire binary configuration space.",
+      "dependencies": "All-pairs reachability makes the class through any state equal to the whole space, whose closure under every positive transition is automatic.",
+      "hypotheses": "The implication assumes failure of divisibility by four under the common size and parameter bounds in the p = 1 model.",
+      "nonvacuity": "The configuration space is nonempty because it includes both constant states. The all-pairs claim therefore applies to distinct states as well as reflexive paths.",
+      "quantifiers": "For every allowed length not divisible by four and every admissible r, all ordered pairs x and y and all subsets C are quantified.",
+      "scope_and_credit": "The classification is stated after Proposition 9, with verification through L = 22 in Appendix A.2. Full generality is asked for in §9(ii).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d36204be301d2b028d564166136df9ce3617dc8d7dde857cf71346f9fb14dca6",
+  "repository": "lean4human/L4H-20261209-123547-2912-MunozNunoP1Recurrence",
+  "reviewer_operation": "site-review-UFn3ud5bbT14in7Rz4oOIIfYq05Fv3P3a1kStMb_aT8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Muñoz and Nuño ask for the recurrence structure on the edge p = 1 for every ring length in §9(ii), with the ring and kernel fixed by §2 and the proposed classification stated after Proposition 9. The frozen target quantifies over every L = n + 1 at least three and every real 0 < r < 1, and uses the conditional product on all Boolean configurations. Its three conjuncts identify the absorbing configurations, exhaust the recurrent classes and hence the transient complement when four divides L, and assert directed all-pairs reachability and the unique full recurrent class when four does not divide L. Proposition 9 gives the absorbing-state result and the one-step paths from consensus. Appendix A.2 records finite verification for 3 ≤ L ≤ 22. The fixed TrureTuring declaration supplies the all-length result in the affirmative direction.",
+  "source_digest": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320",
+  "target_id": "proposition"
+}
