@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the synchronous binary probabilistic cellular automaton on a ring of any integer length $L\\ge 3$, fix $p=1$ and $0<r<1$.",
+      "id": "ring-domain",
+      "lean_fragment": "∀ (n : ℕ) (r : ℝ), 3 ≤ n + 1 → 0 < r → r < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sites are $i\\in\\mathbb{Z}/L\\mathbb{Z}$, with state $x_i\\in\\{0,1\\}$.",
+      "id": "cyclic-binary-sites",
+      "lean_fragment": "abbrev MunozNunoSite (n : ℕ) := Fin (n + 1)\nabbrev MunozNunoConfig (n : ℕ) := MunozNunoSite n → Bool\n\ndef munozNunoPrev {n : ℕ} (i : MunozNunoSite n) : MunozNunoSite n := i - 1\n\ndef munozNunoNext {n : ℕ} (i : MunozNunoSite n) : MunozNunoSite n := i + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $x_{i-1}\\ne x_{i+1}$, then $y_i=x_i$ with probability $1$. If the two neighbors agree, $y_i$ equals their common bit with probability $r$ and the other bit with probability $1-r$.",
+      "id": "local-kernel",
+      "lean_fragment": "noncomputable def munozNunoKernel (r : ℝ) (left old right output : Bool) : ℝ :=\n  if left = right then (if output = left then r else 1 - r)\n  else (if output = old then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given the old configuration $x$, the outputs $y_i$ are drawn independently and applied simultaneously. If $x_{i-1}\\ne x_{i+1}$, then $y_i=x_i$ with probability $1$. If the two neighbors agree, $y_i$ equals their common bit with probability $r$ and the other bit with probability $1-r$. Thus $A(x,y)=\\prod_i K(x_{i-1},x_i,x_{i+1};y_i)$, using the local probabilities just specified.",
+      "id": "synchronous-product",
+      "lean_fragment": "noncomputable def munozNunoTransition {n : ℕ} (r : ℝ)\n    (x y : MunozNunoConfig n) : ℝ :=\n  ∏ i : MunozNunoSite n,\n    munozNunoKernel r (x (munozNunoPrev i)) (x i) (x (munozNunoNext i)) (y i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A communicating class consists of configurations that can reach one another by finite paths of positive-probability transitions. Such a class is recurrent exactly when no positive-probability transition leaves it.",
+      "id": "closed-communicating-class",
+      "lean_fragment": "abbrev MunozNunoPositiveReach {n : ℕ} (r : ℝ) :=\n  Relation.ReflTransGen (fun x y : MunozNunoConfig n => 0 < munozNunoTransition r x y)\n\ndef munozNunoCommunicatingClass {n : ℕ} (r : ℝ) (x : MunozNunoConfig n) :\n    Set (MunozNunoConfig n) :=\n  {y | MunozNunoPositiveReach r x y ∧ MunozNunoPositiveReach r y x}\n\n/-- A recurrent class is a communicating class closed under positive transitions. -/\ndef MunozNunoClosedClass {n : ℕ} (r : ℝ) (C : Set (MunozNunoConfig n)) : Prop :=\n  (∃ x, C = munozNunoCommunicatingClass r x) ∧\n    ∀ x ∈ C, ∀ y, 0 < munozNunoTransition r x y → y ∈ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $4\\mid L$, the four rotations of the repeated word $0011$ are absorbing, each forms a singleton recurrent class, and every other configuration is transient.",
+      "id": "absorbing-phases",
+      "lean_fragment": "def MunozNunoAbsorbing {n : ℕ} (r : ℝ) (x : MunozNunoConfig n) : Prop :=\n  ∀ y, 0 < munozNunoTransition r x y → y = x\n\n/-- Phase `s` of the repeated word `0011`. -/\ndef munozNunoRotation (n : ℕ) (s : Fin 4) : MunozNunoConfig n :=\n  fun i => decide (2 ≤ (i.val + s.val) % 4)\n\n/-- Muñoz and Nuño, §9(ii), recurrence on the edge `p = 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : ℝ), 3 ≤ n + 1 → 0 < r → r < 1 →\n    (∀ x : MunozNunoConfig n, MunozNunoAbsorbing r x ↔\n      4 ∣ n + 1 ∧ ∃! s : Fin 4, x = munozNunoRotation n s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $4\\mid L$, the four rotations of the repeated word $0011$ are absorbing, each forms a singleton recurrent class, and every other configuration is transient.",
+      "id": "divisible-recurrent-classes",
+      "lean_fragment": "(4 ∣ n + 1 → ∀ C : Set (MunozNunoConfig n),\n      MunozNunoClosedClass r C ↔ ∃! s : Fin 4, C = {munozNunoRotation n s}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $4\\nmid L$, the chain is irreducible and the entire configuration space is its only recurrent communicating class.",
+      "id": "irreducible-recurrent-space",
+      "lean_fragment": "(¬ 4 ∣ n + 1 → (∀ x y : MunozNunoConfig n, MunozNunoPositiveReach r x y) ∧\n      ∀ C : Set (MunozNunoConfig n), MunozNunoClosedClass r C ↔ C = Set.univ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f87082c56eb6b566db9acaed2997130a9fa330d3",
+  "reading": {
+    "en": {
+      "contribution": "For the synchronous binary ring with L ≥ 3 and 0 < r < 1 at p = 1, the Lean target states the classification for every ring length. If 4 divides L, the four phases of repeated 0011 are absorbing singleton recurrent classes and every other state is transient. Otherwise every configuration reaches every other by positive-probability steps, and the whole configuration space is the sole recurrent class.",
+      "credit": "Francisco J. Muñoz and Juan Carlos Nuño formulate the question, prove the absorbing-state classification and one-step reachability from either consensus in Proposition 9, and verify recurrence for 3 ≤ L ≤ 22 in Appendix A.2. The all-length proof comes from TrureTuring's MunozNuno.all_ring_classification at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. Solution.lean uses its last three conjuncts.",
+      "motivation": "Muñoz and Nuño ask in §9(ii) of arXiv:2611.39857v1 for a proof of the recurrence structure on the edge p = 1 for every ring length. Appendix A.2 verifies the proposed classification by exact computation for 3 ≤ L ≤ 22.",
+      "statement": "For the synchronous binary probabilistic cellular automaton on a ring of any integer length $L\\ge 3$, fix $p=1$ and $0<r<1$. Prove the following classification. If $4\\mid L$, the four rotations of the repeated word $0011$ are absorbing, each forms a singleton recurrent class, and every other configuration is transient. If $4\\nmid L$, the chain is irreducible and the entire configuration space is its only recurrent communicating class.",
+      "title": "Muñoz–Nuño §9(ii) on recurrence of the probabilistic cellular automaton at p = 1"
+    },
+    "zh": {
+      "contribution": "Lean 命题涵盖 p = 1、0 < r < 1 的所有 L ≥ 3 同步二元环。若 4 整除 L，重复字 0011 的四个相位分别构成吸收单点常返类，其余构型均为暂态。若 4 不整除 L，任意构型都可沿正概率路径到达任意其他构型，整个构型空间是唯一的常返类。",
+      "credit": "Francisco J. Muñoz 和 Juan Carlos Nuño 提出原问题，在命题 9 中证明吸收态分类及从任一一致构型出发的一步可达性，并在附录 A.2 中核对 3 ≤ L ≤ 22 的常返结构。任意环长的证明来自 TrureTuring 在固定修订 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 MunozNuno.all_ring_classification，Solution.lean 取用该定理的最后三个合取项。",
+      "motivation": "Muñoz 和 Nuño 在 arXiv:2611.39857v1 第 9 节第 (ii) 项要求证明 p = 1 边界在任意环长下的常返结构。附录 A.2 已用精确计算核对 3 ≤ L ≤ 22 的分类。",
+      "statement": "考虑整数环长 $L\\ge 3$ 的同步二元概率元胞自动机，固定 $p=1$ 且 $0<r<1$。证明如下分类。若 $4\\mid L$，重复字 $0011$ 的四种循环移位都是吸收态，各自构成一个单点回归类，其余构型均为暂态。若 $4\\nmid L$，则该链不可约，整个构型空间是唯一的回归通信类。",
+      "title": "Muñoz–Nuño 第 9 节第 (ii) 项的 p = 1 边回归类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123547-2912-MunozNunoP1Recurrence",
+  "review_scope": {
+    "boundary_cases": "At L = 3 the cyclic neighbors are distinct and the irreducible branch applies. At L = 4 the word 0011 wraps once and the four phases are distinct. Larger lengths follow the same divisibility split. The hypotheses use the open interval 0 < r < 1. Reflexive paths give self-reachability, and closure only tests transitions of strictly positive probability.",
+    "correspondence": {
+      "conclusion": "The first conjunct identifies all absorbing configurations by divisibility and a unique phase. When 4 divides L, the second conjunct gives precisely the four absorbing singleton recurrent classes and implies transience of the complement. When 4 does not divide L, the third conjunct gives directed reachability for every ordered pair and identifies the whole configuration space as the only recurrent class.",
+      "correspondence": "The ring, site, kernel and product clauses encode the model of §2 on the edge in Proposition 9. The closed-class clause expresses finite-chain recurrence by closure under positive transitions. The absorbing-phase, divisible-class and irreducibility clauses correspond to the three conjuncts of wishpool_target_prop. The finite-state recurrence criterion gives transience for the states outside the four singleton classes.",
+      "definitions": "MunozNunoSite and MunozNunoConfig encode cyclic sites and Boolean configurations. munozNunoPrev and munozNunoNext give the adjacent old sites, munozNunoKernel fixes the p = 1 local probabilities, and munozNunoTransition multiplies them over all sites. MunozNunoPositiveReach is the reflexive transitive closure of the positive transition relation. munozNunoCommunicatingClass gives mutual reachability and MunozNunoClosedClass requires closure of a full communicating class. MunozNunoAbsorbing requires every positive exit to return to the same state, and munozNunoRotation gives the four phases of 0011.",
+      "hypotheses": "The source ring length is L = n + 1 with n natural and 3 ≤ n + 1. The parameter r is real and satisfies 0 < r < 1. Setting p = 1 makes unequal neighbors preserve the old central bit. The product over local probabilities uses conditional independence of all outputs given the same old configuration.",
+      "reviewer": "site-review-UFn3ud5bbT14in7Rz4oOIIfYq05Fv3P3a1kStMb_aT8",
+      "scope": "The affirmative target is the finite-ring recurrence question of §9(ii) for all L ≥ 3 at p = 1 and 0 < r < 1. Proposition 9 establishes the absorbing states and one-step reachability from either consensus. Appendix A.2 records the exact recurrence checks for 3 ≤ L ≤ 22.",
+      "source_statement": "Muñoz and Nuño, arXiv:2611.39857v1, §9(ii), p. 12, ask for “a proof of the recurrence structure on the edge p = 1 for every L”. The proposed classification follows Proposition 9 in §6, p. 9. The synchronous model and transition probabilities are specified in §2, equations (1)–(2), pp. 2–3."
+    },
+    "dependencies": "The encoding uses cyclic Fin arithmetic, Bool, real probabilities, finite products and Relation.ReflTransGen. The finite-chain recurrence interpretation uses normalization of the local kernel and hence of each transition row. Solution.lean uses the last three conjuncts of MunozNuno.all_ring_classification from the fixed TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The target uses integer lengths L ≥ 3 encoded by n + 1, a real parameter r in (0, 1), the full function space Fin (n + 1) → Bool, phases in Fin 4 and subsets of the full configuration space for the class biconditionals. Paths are directed and consist of finitely many strictly positive transitions.",
+    "nonvacuity": "Every allowed length admits r = 1/2 and contains both constant configurations. Each constant configuration can reach every configuration in one step because every neighbor pair agrees and both local outputs have positive probability. At each divisible length the four phases are distinct on the first four sites, and the constant zero configuration lies outside them.",
+    "preparer": "site-publication-f87082c56eb6b566db9acaed2997130a9fa330d3",
+    "reviewer": "site-review-UFn3ud5bbT14in7Rz4oOIIfYq05Fv3P3a1kStMb_aT8",
+    "source_sha256": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320",
+    "target_digest": "3bbf2491a41da1563098ed02f6cda6d8b6657bf933351f664c4097be07f6e923"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francisco J. Muñoz",
+      "Juan Carlos Nuño"
+    ],
+    "locator": "§9(ii), p. 12, “a proof of the recurrence structure on the edge p = 1 for every L”. The proposed classification is in §6 after Proposition 9, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Muñoz and Nuño identify the absorbing configurations and prove one-step reachability from either consensus state in Proposition 9. Appendix A.2 verifies the recurrence classification for 3 ≤ L ≤ 22. TrureTuring’s MunozNuno.all_ring_classification supplies the classification for arbitrary L ≥ 3 and all 0 < r < 1.",
+    "revision": "f87082c56eb6b566db9acaed2997130a9fa330d3",
+    "sha256": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320"
+  },
+  "source_digest": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320",
+  "sources": {
+    "README.md": {
+      "sha256": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Fin.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Set.Basic\nimport Mathlib.Logic.Relation\n\nopen scoped BigOperators\n\n/-- The ring has length `n + 1` and arithmetic on its sites is cyclic. -/\nabbrev MunozNunoSite (n : ℕ) := Fin (n + 1)\nabbrev MunozNunoConfig (n : ℕ) := MunozNunoSite n → Bool\n\ndef munozNunoPrev {n : ℕ} (i : MunozNunoSite n) : MunozNunoSite n := i - 1\n\ndef munozNunoNext {n : ℕ} (i : MunozNunoSite n) : MunozNunoSite n := i + 1\n\n/-- The local probability of `output` on the edge `p = 1`. -/\nnoncomputable def munozNunoKernel (r : ℝ) (left old right output : Bool) : ℝ :=\n  if left = right then (if output = left then r else 1 - r)\n  else (if output = old then 1 else 0)\n\n/-- The synchronous transition probability, conditional on the whole old configuration. -/\nnoncomputable def munozNunoTransition {n : ℕ} (r : ℝ)\n    (x y : MunozNunoConfig n) : ℝ :=\n  ∏ i : MunozNunoSite n,\n    munozNunoKernel r (x (munozNunoPrev i)) (x i) (x (munozNunoNext i)) (y i)\n\nabbrev MunozNunoPositiveReach {n : ℕ} (r : ℝ) :=\n  Relation.ReflTransGen (fun x y : MunozNunoConfig n => 0 < munozNunoTransition r x y)\n\ndef munozNunoCommunicatingClass {n : ℕ} (r : ℝ) (x : MunozNunoConfig n) :\n    Set (MunozNunoConfig n) :=\n  {y | MunozNunoPositiveReach r x y ∧ MunozNunoPositiveReach r y x}\n\n/-- A recurrent class is a communicating class closed under positive transitions. -/\ndef MunozNunoClosedClass {n : ℕ} (r : ℝ) (C : Set (MunozNunoConfig n)) : Prop :=\n  (∃ x, C = munozNunoCommunicatingClass r x) ∧\n    ∀ x ∈ C, ∀ y, 0 < munozNunoTransition r x y → y ∈ C\n\ndef MunozNunoAbsorbing {n : ℕ} (r : ℝ) (x : MunozNunoConfig n) : Prop :=\n  ∀ y, 0 < munozNunoTransition r x y → y = x\n\n/-- Phase `s` of the repeated word `0011`. -/\ndef munozNunoRotation (n : ℕ) (s : Fin 4) : MunozNunoConfig n :=\n  fun i => decide (2 ≤ (i.val + s.val) % 4)\n\n/-- Muñoz and Nuño, §9(ii), recurrence on the edge `p = 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : ℝ), 3 ≤ n + 1 → 0 < r → r < 1 →\n    (∀ x : MunozNunoConfig n, MunozNunoAbsorbing r x ↔\n      4 ∣ n + 1 ∧ ∃! s : Fin 4, x = munozNunoRotation n s) ∧\n    (4 ∣ n + 1 → ∀ C : Set (MunozNunoConfig n),\n      MunozNunoClosedClass r C ↔ ∃! s : Fin 4, C = {munozNunoRotation n s}) ∧\n    (¬ 4 ∣ n + 1 → (∀ x y : MunozNunoConfig n, MunozNunoPositiveReach r x y) ∧\n      ∀ C : Set (MunozNunoConfig n), MunozNunoClosedClass r C ↔ C = Set.univ)\n",
+    "state": "preparing",
+    "target_digest": "3bbf2491a41da1563098ed02f6cda6d8b6657bf933351f664c4097be07f6e923"
+  },
+  "target_id": "proposition"
+}
