@@ -24,6 +24,30 @@
           "value": "该分类确定有限链何时不可约，何时最终进入四个吸收类之一，并给出以环长能否被四整除为条件的精确判据。"
         }
       },
+      "review": {
+        "boundary_cases": "At L = 3 the cyclic neighbors are distinct and the irreducible branch applies. At L = 4 the word 0011 wraps once and the four phases are distinct. Larger lengths follow the same divisibility split. The hypotheses use the open interval 0 < r < 1. Reflexive paths give self-reachability, and closure only tests transitions of strictly positive probability.",
+        "correspondence": {
+          "conclusion": "The first conjunct identifies all absorbing configurations by divisibility and a unique phase. When 4 divides L, the second conjunct gives precisely the four absorbing singleton recurrent classes and implies transience of the complement. When 4 does not divide L, the third conjunct gives directed reachability for every ordered pair and identifies the whole configuration space as the only recurrent class.",
+          "correspondence": "The ring, site, kernel and product clauses encode the model of §2 on the edge in Proposition 9. The closed-class clause expresses finite-chain recurrence by closure under positive transitions. The absorbing-phase, divisible-class and irreducibility clauses correspond to the three conjuncts of wishpool_target_prop. The finite-state recurrence criterion gives transience for the states outside the four singleton classes.",
+          "definitions": "MunozNunoSite and MunozNunoConfig encode cyclic sites and Boolean configurations. munozNunoPrev and munozNunoNext give the adjacent old sites, munozNunoKernel fixes the p = 1 local probabilities, and munozNunoTransition multiplies them over all sites. MunozNunoPositiveReach is the reflexive transitive closure of the positive transition relation. munozNunoCommunicatingClass gives mutual reachability and MunozNunoClosedClass requires closure of a full communicating class. MunozNunoAbsorbing requires every positive exit to return to the same state, and munozNunoRotation gives the four phases of 0011.",
+          "hypotheses": "The source ring length is L = n + 1 with n natural and 3 ≤ n + 1. The parameter r is real and satisfies 0 < r < 1. Setting p = 1 makes unequal neighbors preserve the old central bit. The product over local probabilities uses conditional independence of all outputs given the same old configuration.",
+          "reviewer": "site-review-UFn3ud5bbT14in7Rz4oOIIfYq05Fv3P3a1kStMb_aT8",
+          "scope": "The affirmative target is the finite-ring recurrence question of §9(ii) for all L ≥ 3 at p = 1 and 0 < r < 1. Proposition 9 establishes the absorbing states and one-step reachability from either consensus. Appendix A.2 records the exact recurrence checks for 3 ≤ L ≤ 22.",
+          "source_statement": "Muñoz and Nuño, arXiv:2611.39857v1, §9(ii), p. 12, ask for “a proof of the recurrence structure on the edge p = 1 for every L”. The proposed classification follows Proposition 9 in §6, p. 9. The synchronous model and transition probabilities are specified in §2, equations (1)–(2), pp. 2–3."
+        },
+        "dependencies": "The encoding uses cyclic Fin arithmetic, Bool, real probabilities, finite products and Relation.ReflTransGen. The finite-chain recurrence interpretation uses normalization of the local kernel and hence of each transition row. Solution.lean uses the last three conjuncts of MunozNuno.all_ring_classification from the fixed TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The target uses integer lengths L ≥ 3 encoded by n + 1, a real parameter r in (0, 1), the full function space Fin (n + 1) → Bool, phases in Fin 4 and subsets of the full configuration space for the class biconditionals. Paths are directed and consist of finitely many strictly positive transitions.",
+        "evidence": {
+          "audit_sha256": "4159db2856cb3ccc7f0d6020e134ee44ccf686a8dd483dd37ef8c2ad13c37e7c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d36204be301d2b028d564166136df9ce3617dc8d7dde857cf71346f9fb14dca6"
+        },
+        "nonvacuity": "Every allowed length admits r = 1/2 and contains both constant configurations. Each constant configuration can reach every configuration in one step because every neighbor pair agrees and both local outputs have positive probability. At each divisible length the four phases are distinct on the first four sites, and the constant zero configuration lies outside them.",
+        "preparer": "site-publication-f87082c56eb6b566db9acaed2997130a9fa330d3",
+        "reviewer": "site-review-UFn3ud5bbT14in7Rz4oOIIfYq05Fv3P3a1kStMb_aT8",
+        "source_sha256": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320",
+        "target_digest": "3bbf2491a41da1563098ed02f6cda6d8b6657bf933351f664c4097be07f6e923"
+      },
       "source": {
         "authors": [
           "Francisco J. Muñoz",
@@ -35,7 +59,7 @@
         "revision": "f87082c56eb6b566db9acaed2997130a9fa330d3",
         "sha256": "1eaaa79a88f73cf98832d861bc2f08485c23cde5a09bd3b3046d164c6f7f8320"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3bbf2491a41da1563098ed02f6cda6d8b6657bf933351f664c4097be07f6e923"
     }
   }
